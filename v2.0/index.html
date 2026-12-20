@@ -66,6 +66,146 @@
             font-size: 0.95rem;
             margin: 0;
         }
+
+        /* Stats Highlight Tile */
+        .stat-highlight {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .stat-highlight:hover {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .stat-highlight h3 {
+            font-size: 1.35rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .stat-highlight p {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .stat-highlight-cta {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            white-space: nowrap;
+        }
+
+        /* Featured Book Spotlight */
+        .book-spotlight {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .book-cover-link {
+            display: block;
+            width: 220px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.08);
+            transition: var(--transition);
+        }
+
+        .book-cover-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px rgba(15, 23, 42, 0.2), 0 6px 14px rgba(15, 23, 42, 0.1);
+        }
+
+        .book-cover-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .book-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-badge-muted {
+            background: var(--border-color);
+            color: var(--text-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .book-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .book-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .book-pill {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.3rem 0.65rem;
+        }
+
+        .book-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .book-spotlight {
+                grid-template-columns: 1fr;
+                padding: 1.75rem;
+                gap: 1.75rem;
+                text-align: center;
+            }
+
+            .book-badges,
+            .book-pills,
+            .book-actions {
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -76,6 +216,7 @@
             <a href="#" class="logo">Manoj Singhal</a>
             <div class="nav-links">
                 <a href="#about">About</a>
+                <a href="#book">Book</a>
                 <a href="#publications">Publications</a>
                 <a href="#contributions">Media & Honors</a>
                 <a href="#articles">Articles</a>
@@ -96,6 +237,7 @@
                     <span class="tag">IIT Delhi Alumni</span>
                     <span class="tag">IEEE Sr. Member</span>
                     <span class="tag">EB-1A Recipient</span>
+                    <span class="tag" style="background: var(--secondary-color); color: white;">Published Author ★</span>
                 </div>
                 <!-- Adjusted font size class/inline if needed, but the main styling is in style.css -->
                 <h1>Engineering Quality in the AI Era.</h1>
@@ -161,13 +303,55 @@
                         <h3>IEEE</h3>
                         <p>Senior Member</p>
                     </div>
+                    <a href="#book" class="stat-highlight">
+                        <div>
+                            <h3>1 Published Book</h3>
+                            <p>QA Kickstart · Amazon (Dec 2026)</p>
+                        </div>
+                        <span class="stat-highlight-cta">View →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Book Section -->
+    <section class="section" id="book" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Featured Book</h2>
+            <p class="section-subtitle">My newly published guide on cracking software testing interviews and launching a career in QA.</p>
+
+            <div class="book-spotlight">
+                <a href="https://www.amazon.com/dp/B0HTY5NFH6" target="_blank" rel="noopener noreferrer" class="book-cover-link" aria-label="View QA Kickstart on Amazon">
+                    <img src="./images/CoverPage.png" alt="QA Kickstart: Cracking the Software Testing Interview and Starting Your Career in QA book cover" class="book-cover-img" />
+                </a>
+
+                <div>
+                    <div class="book-badges">
+                        <span class="tag">New Release · Dec 2026</span>
+                        <span class="book-badge-muted">Amazon Kindle</span>
+                    </div>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.4rem;">QA Kickstart</h3>
+                    <p class="book-subtitle">Cracking the Software Testing Interview and Starting Your Career in QA</p>
+                    <p style="color: var(--text-secondary); font-size: 0.98rem; margin-bottom: 1.25rem;">
+                        A practical, no-fluff guide for students, freshers, and career-switchers preparing for QA roles. Through everyday scenarios, hands-on workbook exercises, and real case studies, it bridges the gap between memorizing testing definitions and applying them in interviews.
+                    </p>
+                    <div class="book-pills">
+                        <span class="book-pill">Interview Prep</span>
+                        <span class="book-pill">Real-World Scenarios</span>
+                        <span class="book-pill">Hands-On Workbook</span>
+                    </div>
+                    <div class="book-actions">
+                        <a href="https://www.amazon.com/dp/B0HTY5NFH6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get on Amazon (US) →</a>
+                        <a href="https://www.amazon.in/dp/B0HTY5NFH6" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get on Amazon (India) →</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Publications & Research Section -->
-    <section class="section" id="publications" style="background-color: white;">
+    <section class="section" id="publications" style="background-color: var(--bg-color);">
         <div class="container">
             <h2 class="section-title">Research & Publications</h2>
             <p class="section-subtitle">Select works from my Google Scholar profile focusing on Data Management, Backup
