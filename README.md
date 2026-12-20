@@ -17,6 +17,7 @@ manoj-aiqa-website/
 │   ├── speaking-media-timeline.csv   ← LIVE SITE — Timeline data (CSV)
 │   └── Manoj_Singhal_Speaker_Profile.pdf
 ├── images/
+│   ├── CoverPage.png                 ← Book cover for QA Kickstart
 │   └── manoj-singhal.jpg
 │
 ├── v1.0/                             ← Archived original version (do not edit)
@@ -105,7 +106,8 @@ https://aiakashagent.substack.com/p/interview-with-manoj-singhal-ai-testing
 | Section ID | Nav Label | Content Source |
 |---|---|---|
 | `#home` | — | Static HTML (hero) |
-| `#about` | About | Static HTML + live Google Scholar fetch |
+| `#about` | About | Static HTML + live Google Scholar fetch + `1 Published Book` highlight tile |
+| `#book` | Book | Static HTML (Featured Book spotlight for *QA Kickstart*) |
 | `#publications` | Publications | Static HTML cards |
 | `#contributions` | Media & Honors | **Dynamic — driven by CSV** |
 | `#articles` | Articles | Static HTML cards (LinkedIn articles) |
@@ -124,3 +126,5 @@ https://aiakashagent.substack.com/p/interview-with-manoj-singhal-ai-testing
 | Jul 2026 | Added April 2026 AI Lab Substack podcast | `6d6729e` |
 | Jul 2026 | Fixed CSV line endings (CRLF) | `3ded280` |
 | Jul 2026 | Synced root docs/ CSV with v2.0 (fixed live site) | `08b22ca` |
+| Jul 2026 | Added README documenting structure, two-copy workflow, and CSV format | `5854b0f` |
+| Dec 2026 | Featured *QA Kickstart* book with cover image across hero, stats, `#book` spotlight, and 2026 timeline | `d27312d` |
